@@ -1,0 +1,110 @@
+
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TikTok Account Help</title>
+<style>
+* { box-sizing:border-box; }
+body {
+  margin:0;
+  font-family:Arial,sans-serif;
+  background:linear-gradient(135deg,#101010,#292929);
+  color:white;
+  text-align:center;
+  padding:25px 15px;
+}
+.container {
+  max-width:420px;
+  margin:35px auto;
+  padding:25px;
+  background:#202020;
+  border-radius:20px;
+  box-shadow:0 0 25px #555;
+}
+h1 { color:#ff477e; }
+input {
+  width:100%;
+  padding:14px;
+  border-radius:10px;
+  border:none;
+  margin:15px 0;
+  font-size:17px;
+  text-align:center;
+}
+button {
+  width:100%;
+  padding:15px;
+  margin:9px 0;
+  border:0;
+  border-radius:10px;
+  font-size:16px;
+  font-weight:bold;
+  cursor:pointer;
+}
+.recover { background:#25d9d0; }
+.report { background:#ff4565;color:white; }
+p { line-height:1.7;color:#ddd; }
+#message { color:#ffd166; }
+a { color:#25d9d0; }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>TikTok Account Help</h1>
+  <p>اپنی پرانی TikTok ID واپس حاصل کرنے یا اس کی شکایت کرنے کے لیے نیچے Username درج کریں۔</p>
+
+  <input id="username" value="@dr.madam15"
+  placeholder="TikTok Username">
+
+  <button class="recover" onclick="recover()">
+    Recover My Account
+  </button>
+
+  <button class="report" onclick="report()">
+    Report / Ban Request
+  </button>
+
+  <p id="message"></p>
+</div>
+
+<script>
+function getUsername() {
+  let u = document.getElementById("username").value.trim();
+  if(!u) {
+    alert("اپنا Username درج کریں");
+    return null;
+  }
+  return u.startsWith("@") ? u : "@"+u;
+}
+
+function recover() {
+  let u = getUsername();
+  if(!u) return;
+
+  document.getElementById("message").innerHTML =
+  "آپ کی ID " + u + " کے لیے Recovery کا عمل شروع کریں۔";
+
+  window.open(
+  "https://www.tiktok.com/login/phone-or-email",
+  "_blank"
+  );
+}
+
+function report() {
+  let u = getUsername();
+  if(!u) return;
+
+  document.getElementById("message").innerHTML =
+  "آپ کی ID " + u +
+  " کی شکایت کے لیے TikTok Support کھولیں۔";
+
+  window.open(
+  "https://www.tiktok.com/legal/report/feedback",
+  "_blank"
+  );
+}
+</script>
+</body>
+</html>
